@@ -5,6 +5,8 @@ import ResumenCarrito from '../components/ResumenCarrito.jsx'
 import useCarritoStore from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'
 
+
+// Funciones auxiliares para contar artículos y calcular totales.
 function contarArticulos(productos) {
   return productos.reduce((total, producto) => total + (producto.cantidad || 0), 0)
 }
@@ -28,6 +30,7 @@ function calcularTotalesPorMoneda(productos) {
   }))
 }
 
+// Componente principal del carrito de compras.
 export default function Carrito() {
   // Compartimos la canasta entre todas las páginas.
   const { productos, cambiarCantidad, eliminarProducto, vaciarCarrito } = useCarritoStore()
