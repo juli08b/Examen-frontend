@@ -6,6 +6,7 @@ import useCarritoStore from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'
 
 export default function Carrito() {
+  // Compartimos la canasta entre todas las páginas.
   const { productos, cambiarCantidad, eliminarProducto, vaciarCarrito } = useCarritoStore()
 
   return (
@@ -26,11 +27,13 @@ export default function Carrito() {
               <article className="item-carrito" key={producto.id}>
                 <div>
                   <span className="categoria">{producto.categoria}</span>
+                  {/* Conservamos los nombres de productos guardados anteriormente. */}
                   <h2>{producto.nombre || producto.titulo}</h2>
                   <p>{formatearPrecio(producto.precio, producto.moneda || 'COP')} por unidad</p>
                 </div>
                 <div className="item-acciones">
                   <div className="cantidad" aria-label={`Cantidad de ${producto.nombre || producto.titulo}`}>
+                    {/* Evitamos cantidades menores que uno. */}
                     <button type="button" aria-label={`Disminuir cantidad de ${producto.nombre || producto.titulo}`} disabled={producto.cantidad === 1} onClick={() => cambiarCantidad(producto.id, producto.cantidad - 1)}>−</button>
                     <span>{producto.cantidad}</span>
                     <button type="button" aria-label={`Aumentar cantidad de ${producto.nombre || producto.titulo}`} onClick={() => cambiarCantidad(producto.id, producto.cantidad + 1)}>+</button>
@@ -50,6 +53,7 @@ export default function Carrito() {
   )
 }
 
+// Mantenemos el pedido en este archivo para compartir la canasta.
 export function Pedido() {
   const productos = useCarritoStore((state) => state.productos)
   const vaciarCarrito = useCarritoStore((state) => state.vaciarCarrito)
@@ -61,11 +65,13 @@ export function Pedido() {
 
   function confirmarPedido(event) {
     event.preventDefault()
+    // Evitamos aceptar campos que solo contienen espacios.
     if (!nombre.trim() || !correo.trim() || !direccion.trim()) {
       setError('Completa todos los campos para continuar.')
       return
     }
 
+    // La referencia solo identifica esta demostración local.
     setPedido({
       referencia: `FV-${Date.now().toString(36).toUpperCase()}`,
       nombre: nombre.trim(),
@@ -74,6 +80,7 @@ export function Pedido() {
     vaciarCarrito()
   }
 
+  // Mostramos la confirmación aunque la canasta ya se haya vaciado.
   if (pedido) {
     return (
       <section className="pedido">
