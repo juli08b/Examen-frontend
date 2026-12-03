@@ -8,6 +8,8 @@ export default function Header() {
   const productos = useCarritoStore((state) => state.productos)
   const cantidad = productos.reduce((total, producto) => total + (producto.cantidad || 0), 0)
 
+// utilizamos useEffect para actualizar el título del navegador
+
   useEffect(() => {
     if (cantidad > 0) {
       document.title = `(${cantidad}) Evidencia final`
