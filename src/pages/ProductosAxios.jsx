@@ -17,14 +17,10 @@ import axios from 'axios';
 import { apiDummy } from '../services/apiDummy.js';
 import TarjetaProducto from '../components/TarjetaProducto.jsx';
 
-// Algunas categorías que existen en DummyJSON
+// Categorías simplificadas: Mercado y Otros
 const CATEGORIAS = [
-  { valor: 'todas', texto: 'Todas' },
   { valor: 'groceries', texto: 'Mercado' },
-  { valor: 'beauty', texto: 'Belleza' },
-  { valor: 'smartphones', texto: 'Celulares' },
-  { valor: 'laptops', texto: 'Portátiles' },
-  { valor: 'home-decoration', texto: 'Hogar' },
+  { valor: 'otros', texto: 'Otros' },
 ];
 
 function ProductosAxios() {
@@ -45,9 +41,9 @@ function ProductosAxios() {
 
         // Elegimos el endpoint según la categoría seleccionada
         const endpoint =
-          categoria === 'todas'
-            ? '/products?limit=24'
-            : `/products/category/${categoria}`;
+          categoria === 'otros'
+            ? '/products?limit=24' // "Otros" muestra todos los productos
+            : `/products/category/${categoria}`; // "Mercado" muestra solo groceries
 
         // Axios: la respuesta ya viene convertida en "data"
         const respuesta = await apiDummy.get(endpoint, {
