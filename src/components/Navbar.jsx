@@ -1,10 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
-import useCarritoStore from '../store/useCarritoStore.js'
-import { contarArticulos } from '../utils/carrito.js'
 
-export default function Navbar() {
-  const productos = useCarritoStore((state) => state.productos)
-  const cantidad = contarArticulos(productos)
+export default function Navbar({ cantidad }) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
 

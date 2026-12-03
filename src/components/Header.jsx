@@ -2,13 +2,12 @@ import { Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './Navbar.jsx'
 import useCarritoStore from '../store/useCarritoStore.js'
-import { contarArticulos } from '../utils/carrito.js'
 import { tienda } from '../data/tienda.js'
 import logo from '../assets/logo.avif'
 
 export default function Header() {
   const productos = useCarritoStore((state) => state.productos)
-  const cantidad = contarArticulos(productos)
+  const cantidad = productos.reduce((total, producto) => total + (producto.cantidad || 0), 0)
 
   useEffect(() => {
     if (cantidad > 0) {
@@ -25,7 +24,7 @@ export default function Header() {
           <img src={logo} alt={tienda.nombre} className="logo-imagen" />
           <span className="logo-nombre">{tienda.nombre}</span>
         </Link>
-        <Navbar />
+        <Navbar cantidad={cantidad} />
       </div>
     </header>
   )

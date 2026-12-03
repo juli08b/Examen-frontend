@@ -5,6 +5,29 @@ import ResumenCarrito from '../components/ResumenCarrito.jsx'
 import useCarritoStore from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'
 
+function contarArticulos(productos) {
+  return productos.reduce((total, producto) => total + (producto.cantidad || 0), 0)
+}
+
+function calcularTotalesPorMoneda(productos) {
+  const totales = {}
+
+  productos.forEach((producto) => {
+    const moneda = producto.moneda || 'COP'
+    const subtotal = producto.precio * (producto.cantidad || 1)
+
+    if (!totales[moneda]) {
+      totales[moneda] = 0
+    }
+    totales[moneda] += subtotal
+  })
+
+  return Object.entries(totales).map(([moneda, total]) => ({
+    moneda,
+    total,
+  }))
+}
+
 export default function Carrito() {
   // Compartimos la canasta entre todas las páginas.
   const { productos, cambiarCantidad, eliminarProducto, vaciarCarrito } = useCarritoStore()
@@ -46,7 +69,7 @@ export default function Carrito() {
             <Boton variante="secundario" onClick={vaciarCarrito}>Vaciar carrito</Boton>
             <Link className="boton boton--principal" to="/pedido">Continuar con el pedido</Link>
           </div>
-          <ResumenCarrito productos={productos} />
+          <ResumenCarrito cantidad={contarArticulos(productos)} totales={calcularTotalesPorMoneda(productos)} />
         </div>
       )}
     </section>
@@ -128,7 +151,7 @@ export function Pedido() {
           {error && <p className="estado estado--error" role="alert">{error}</p>}
           <button className="boton boton--principal" type="submit">Confirmar pedido de demostración</button>
         </form>
-        <ResumenCarrito productos={productos} />
+        <ResumenCarrito cantidad={contarArticulos(productos)} totales={calcularTotalesPorMoneda(productos)} />
       </div>
     </section>
   )
