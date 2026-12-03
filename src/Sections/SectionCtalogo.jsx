@@ -1,0 +1,23 @@
+import { NavLink, Outlet } from 'react-router-dom'
+import portada from '../assets/images.jpeg'
+
+export default function SectionCtalogo() {
+  return (
+    <section className="catalogo">
+      <header className="seccion-cabecera">
+        <div>
+          <span className="etiqueta">Nuestra tienda</span>
+          <h1>Catálogo</h1>
+          <p>Explora productos y agrégalos a tu carrito.</p>
+        </div>
+        <img className="catalogo-portada" src={portada} alt="Frutas variadas" />
+      </header>
+      <nav className="fuentes-catalogo" aria-label="Fuente de productos">
+        <NavLink end to="/catalogo">Productos de la tienda</NavLink>
+        <NavLink to="/catalogo/fetch">FakeStore (Fetch)</NavLink>
+        <NavLink to="/catalogo/axios">DummyJSON (Axios)</NavLink>
+      </nav>
+      <Outlet />
+    </section>
+  )
+}

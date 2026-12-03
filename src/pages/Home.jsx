@@ -1,15 +1,29 @@
 import { Link } from 'react-router-dom'
 import { tienda } from '../data/tienda.js'
-import heroBg from '../assets/hero.png'
+import imagen1 from '../assets/imagen1.jpg'
+import imagen3 from '../assets/imagen3.webp'
 
 export default function Home() {
   return (
-    <section className="hero">
-      <img src={heroBg} alt="Bienvenida a frutiValle" className="hero-imagen" />
-      <span className="etiqueta">{tienda.etiqueta}</span>
-      <h1>{tienda.titulo}</h1>
-      <p>{tienda.descripcion}</p>
-      <Link className="boton boton--principal" to="/vitrina">Ver catálogo</Link>
-    </section>
+    <>
+      <section className="hero">
+        <div className="hero-contenido">
+          <span className="etiqueta">{tienda.etiqueta}</span>
+          <h1>{tienda.titulo}</h1>
+          <p>{tienda.descripcion}</p>
+          <Link className="boton boton--principal" to="/catalogo">Ver catálogo</Link>
+        </div>
+        <img src={imagen1} alt="Una selección de frutas, verduras y alimentos frescos" className="imagen1" />
+      </section>
+      <section className="hero hero--canasta">
+        <div className="hero-contenido">
+          <span className="etiqueta">Tu selección</span>
+          <h2>Mi canasta</h2>
+          <p>Revisa los productos que agregaste y continúa con tu pedido.</p>
+          <Link className="boton boton--principal" to="/compras">Ver mi canasta</Link>
+        </div>
+        <img src={imagen3} alt="Canasta con frutas variadas" className="imagen1" />
+      </section>
+    </>
   )
 }

@@ -15,9 +15,9 @@ export default function TarjetaProducto({ producto }) {
       <div className="tarjeta-contenido">
         <span className="categoria">{producto.categoria}</span>
         <h3>{producto.nombre}</h3>
-        <p>{producto.descripcion}</p>
+        <p>{producto.descripcion || 'Descubre este producto en nuestra tienda.'}</p>
         <div className="tarjeta-pie">
-          <strong>{formatearPrecio(producto.precio, producto.moneda)} {producto.moneda || 'COP'}</strong>
+          <strong>{formatearPrecio(producto.precio, producto.moneda || 'COP')}</strong>
           <Boton onClick={() => agregarProducto(producto)} aria-label={`Agregar ${producto.nombre} al carrito`}>
             Agregar
           </Boton>

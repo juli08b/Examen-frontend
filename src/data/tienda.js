@@ -17,8 +17,13 @@ export const tienda = {
   ],
 }
 export const productos = [
-  { id: 1, nombre: 'Cuaderno clásico', descripcion: 'Ideal para apuntes y nuevas ideas.', categoria: 'Papelería', precio: 12000 },
-  { id: 2, nombre: 'Set de lápices', descripcion: 'Un conjunto práctico para escribir y dibujar.', categoria: 'Papelería', precio: 8500 },
-  { id: 3, nombre: 'Botella reutilizable', descripcion: 'Acompáñate de agua durante todo el día.', categoria: 'Accesorios', precio: 25000 },
-  { id: 4, nombre: 'Mochila diaria', descripcion: 'Cómoda para llevar tus cosas a todas partes.', categoria: 'Accesorios', precio: 65000 },
+  { id: 'local-comida', nombre: 'Comida saludable', descripcion: 'Una selección de alimentos frescos y variados.', categoria: 'Comidas', precio: 12000, imagen: comidaSaludable },
+  { id: 'local-ensalada', nombre: 'Ensalada de verduras', descripcion: 'Una combinación colorida de verduras.', categoria: 'Ensaladas', precio: 8500, imagen: ensalada },
+  { id: 'local-canasta', nombre: 'Canasta de frutas', descripcion: 'Una canasta con frutas variadas.', categoria: 'Frutas', precio: 25000, imagen: canastaFrutas },
+  { id: 'local-frutas', nombre: 'Selección de frutas', descripcion: 'Una selección de frutas para compartir.', categoria: 'Frutas', precio: 65000, imagen: frutasVariadas },
 ]
+import comidaSaludable from '../assets/imagen1.jpg'
+import ensalada from '../assets/imagen2.jpg'
+import canastaFrutas from '../assets/imagen3.webp'
+import frutasVariadas from '../assets/images.jpeg'
+

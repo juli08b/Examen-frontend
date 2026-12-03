@@ -12,9 +12,9 @@ export default function Header() {
 
   useEffect(() => {
     if (cantidad > 0) {
-      document.title = `(${cantidad}) ${tienda.nombre}`
+      document.title = `(${cantidad}) Evidencia final`
     } else {
-      document.title = tienda.nombre
+      document.title = 'Evidencia final'
     }
   }, [cantidad])
 
