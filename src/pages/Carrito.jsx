@@ -94,9 +94,7 @@ export function Pedido() {
       return
     }
 
-    // La referencia solo identifica esta demostración local.
     setPedido({
-      referencia: `FV-${Date.now().toString(36).toUpperCase()}`,
       nombre: nombre.trim(),
     })
     setError('')
@@ -108,11 +106,8 @@ export function Pedido() {
     return (
       <section className="pedido">
         <div className="confirmacion">
-          <span className="etiqueta">Pedido de demostración</span>
           <h1>¡Gracias, {pedido.nombre}!</h1>
-          <p>Tu solicitud quedó registrada en esta sesión.</p>
-          <p><strong>Referencia:</strong> {pedido.referencia}</p>
-          <p className="aviso">Esta tienda es una demostración: no se procesó ningún pago ni se coordinó un envío.</p>
+          <p>Tu pedido de prueba se realizó exitosamente.</p>
           <Link className="boton boton--principal" to="/catalogo">Seguir comprando</Link>
         </div>
       </section>

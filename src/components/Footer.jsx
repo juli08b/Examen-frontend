@@ -1,31 +1,24 @@
-import { tienda } from '../data/tienda.js'
-
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="contenedor">
         <div className="footer-seccion">
-          <h3>{tienda.estudiante}</h3>
-          <p><strong>Ficha:</strong> {tienda.ficha}</p>
-          <p><strong>Año:</strong> {tienda.año}</p>
+          <h3>Eilyn Juliana Bolaños Piamba</h3>
+          <p><strong>Ficha:</strong> 3223899</p>
+          <p><strong>Año:</strong> 2026</p>
         </div>
         
         <div className="footer-seccion">
           <h3>APIs Utilizadas</h3>
           <ul>
-            {tienda.apis.map((api) => (
-              <li key={api.url}>
-                <a href={api.url} target="_blank" rel="noopener noreferrer">
-                  {api.nombre}
-                </a>
-              </li>
-            ))}
+            <li><a href="https://fakestoreapi.com/products" target="_blank" rel="noopener noreferrer">Fake Store API</a></li>
+            <li><a href="https://dummyjson.com/products" target="_blank" rel="noopener noreferrer">DummyJSON</a></li>
           </ul>
         </div>
       </div>
       
       <div className="footer-bottom">
-        <small>{tienda.nombre} © {tienda.año}</small>
+        <small>frutiValle © 2026</small>
       </div>
     </footer>
   )

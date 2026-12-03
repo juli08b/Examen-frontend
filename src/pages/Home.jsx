@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { tienda } from '../data/tienda.js'
 import imagen1 from '../assets/imagen1.jpg'
 import imagen3 from '../assets/imagen3.webp'
 
@@ -8,9 +7,9 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-contenido">
-          <span className="etiqueta">{tienda.etiqueta}</span>
-          <h1>{tienda.titulo}</h1>
-          <p>{tienda.descripcion}</p>
+          <span className="etiqueta">BIENVENIDO A NUESTRA TIENDA</span>
+          <h1>Encuentra lo que necesitas</h1>
+          <p>Explora nuestro catálogo y descubre productos para cada día.</p>
           <Link className="boton boton--principal" to="/catalogo">Ver catálogo</Link>
         </div>
         <img src={imagen1} alt="Una selección de frutas, verduras y alimentos frescos" className="imagen1" />

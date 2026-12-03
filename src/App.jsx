@@ -1,7 +1,6 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './Layouts/layout.jsx';
 import Home from './pages/Home.jsx';
-import CatalogoLocal from './pages/CatalogoLocal.jsx';
 import ProductosFetch from './pages/ProductosFetch.jsx';
 import ProductosAxios from './pages/ProductosAxios.jsx';
 import Carrito, { Pedido } from './pages/Carrito.jsx';
@@ -16,7 +15,7 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="catalogo" element={<SectionCtalogo />}>
-          <Route index element={<CatalogoLocal />} />
+          <Route index element={<Navigate to="axios" replace />} />
           <Route path="fetch" element={<ProductosFetch />} />
           <Route path="axios" element={<ProductosAxios />} />
         </Route>

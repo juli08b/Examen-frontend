@@ -32,7 +32,7 @@ function ProductosAxios() {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
-  const [categoria, setCategoria] = useState('todas');
+  const [categoria, setCategoria] = useState('groceries');
 
   // ---------- EFECTO: se ejecuta al montar Y cada vez que
   //            cambie "categoria" ----------
