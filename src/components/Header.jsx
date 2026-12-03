@@ -1,12 +1,30 @@
 import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
 import Navbar from './Navbar.jsx'
+import useCarritoStore from '../store/useCarritoStore.js'
+import { contarArticulos } from '../utils/carrito.js'
 import { tienda } from '../data/tienda.js'
+import logo from '../assets/logo.avif'
 
 export default function Header() {
+  const productos = useCarritoStore((state) => state.productos)
+  const cantidad = contarArticulos(productos)
+
+  useEffect(() => {
+    if (cantidad > 0) {
+      document.title = `(${cantidad}) ${tienda.nombre}`
+    } else {
+      document.title = tienda.nombre
+    }
+  }, [cantidad])
+
   return (
     <header className="header">
       <div className="contenedor barra">
-        <Link className="logo" to="/">{tienda.nombre}</Link>
+        <Link className="logo" to="/">
+          <img src={logo} alt={tienda.nombre} className="logo-imagen" />
+          <span className="logo-nombre">{tienda.nombre}</span>
+        </Link>
         <Navbar />
       </div>
     </header>

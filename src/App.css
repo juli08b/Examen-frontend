@@ -1,14 +1,19 @@
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .contenedor { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-.contenido { flex: 1; }
-.header { background: #fff; border-bottom: 1px solid #e4e9e4; }
+.contenido { flex: 1; padding-top: 76px; padding-bottom: 280px; }
+.header { position: fixed; top: 0; left: 0; right: 0; background: #fff; border-bottom: 1px solid #e4e9e4; z-index: 100; }
 .barra { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.logo { font-size: 1.3rem; font-weight: 800; text-decoration: none; letter-spacing: -.04em; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; text-decoration: none; letter-spacing: -.04em; color: #1c3028; }
+.logo-imagen { width: 48px; height: 48px; object-fit: contain; }
+.logo-nombre { display: flex; align-items: center; }
+.logo:hover { color: #245d49; }
 .navegacion { display: flex; align-items: center; gap: 24px; }
-.navegacion a { color: #63716b; font-size: .95rem; font-weight: 600; text-decoration: none; }
-.navegacion a.active { color: #1d5b48; }
+.navegacion button { border: 0; padding: 8px 0; background: none; color: #63716b; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.navegacion button[aria-current="page"] { color: #1d5b48; }
 .contador { display: inline-flex; min-width: 24px; height: 24px; justify-content: center; align-items: center; border-radius: 50%; background: #e4f0e9; color: #1d5b48; font-size: .75rem; }
-.hero { background: #e4f0e9; border-radius: 20px; padding: 64px; margin-top: 30px; }
+.hero { background: #e4f0e9; border-radius: 20px; padding: 64px; margin-top: 30px; position: relative; overflow: hidden; }
+.hero-imagen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; z-index: 0; }
+.hero h1, .hero p, .hero .etiqueta, .hero .boton { position: relative; z-index: 1; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.05em; max-width: 600px; margin: 14px 0; }
 .hero p { color: #52665c; max-width: 530px; line-height: 1.6; margin-bottom: 26px; }
 .etiqueta, .categoria { color: #37705b; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -18,7 +23,7 @@
 .boton--secundario { background: white; color: #245d49; border-color: #cbd9d0; }
 .catalogo { padding: 60px 0 75px; }
 .seccion-cabecera { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
-.seccion-cabecera h2 { font-size: 2rem; letter-spacing: -.04em; margin: 8px 0; }
+.seccion-cabecera h1 { font-size: 2rem; letter-spacing: -.04em; margin: 8px 0; }
 .seccion-cabecera p, .carrito > p { color: #6a7970; margin-bottom: 0; }
 .resultados { color: #6a7970; font-size: .9rem; white-space: nowrap; }
 .filtros { display: flex; gap: 14px; margin: 28px 0; }
@@ -54,14 +59,20 @@
 .vacio { padding: 48px 20px; text-align: center; color: #6a7970; }
 .vacio h1, .vacio h2 { color: #202b29; }
 .vacio .boton { margin-top: 12px; }
-.footer { background: #1c3028; color: #fff; padding: 32px 0; }
-.footer p { color: #c5d6cb; margin: 8px 0 20px; }
-.footer small { color: #a9beb0; }
+.footer { position: fixed; bottom: 0; left: 0; right: 0; background: #1c3028; color: #fff; padding: 32px 0; }
+.footer-seccion { margin-bottom: 20px; }
+.footer-seccion h3 { font-size: 1rem; margin: 0 0 10px 0; font-weight: 700; }
+.footer-seccion p { color: #c5d6cb; margin: 6px 0; font-size: .9rem; }
+.footer-seccion ul { list-style: none; padding: 0; margin: 0; }
+.footer-seccion li { margin: 5px 0; }
+.footer-seccion a { color: #a9f0d6; text-decoration: none; font-weight: 500; }
+.footer-seccion a:hover { text-decoration: underline; }
+.footer-bottom { border-top: 1px solid #0f1f1a; padding-top: 20px; text-align: center; color: #a9beb0; font-size: .85rem; }
 @media (max-width: 900px) { .productos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .contenedor { width: min(100% - 32px, 1120px); }
-  .barra { min-height: 68px; }
-  .navegacion { gap: 14px; }
+  .barra { min-height: 68px; flex-wrap: wrap; padding: 14px 0; gap: 8px; }
+  .navegacion { gap: 14px; flex-wrap: wrap; }
   .hero { padding: 38px 24px; }
   .catalogo { padding-top: 42px; }
   .seccion-cabecera { align-items: start; }

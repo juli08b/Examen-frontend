@@ -1,19 +1,21 @@
-// Cambia estos datos para adaptar la plantilla a tu examen.
+// Información de la tienda y estudiante
 export const tienda = {
-  nombre: 'Mi tienda',
+  nombre: 'frutiValle',
   titulo: 'Encuentra lo que necesitas',
   descripcion: 'Explora nuestro catálogo y descubre productos para cada día.',
   etiqueta: 'BIENVENIDO A NUESTRA TIENDA',
+  
+  // Información del estudiante
+  estudiante: 'Eilyn Juliana Bolaños Piamba',
+  ficha: '3223899',
+  año: 2026,
+  
+  // APIs utilizadas
+  apis: [
+    { nombre: 'Fake Store API', url: 'https://fakestoreapi.com/products' },
+    { nombre: 'DummyJSON', url: 'https://dummyjson.com/products' },
+  ],
 }
-
-// Para importar una imagen desde src/assets, por ejemplo:
-// import imagenCuaderno from '../assets/hero.png'
-
-// Cada producto necesita un id único, nombre, descripción, categoría y precio.
-// Para agregar una imagen, añade al producto: imagen: imagenCuaderno
-// También puedes guardar la imagen en public/imagenes/ y usar:
-// imagen: '/imagenes/cuaderno.jpg' (sin escribir "public" en la ruta).
-// Si no agregas imagen, se muestra un símbolo en su lugar.
 export const productos = [
   { id: 1, nombre: 'Cuaderno clásico', descripcion: 'Ideal para apuntes y nuevas ideas.', categoria: 'Papelería', precio: 12000 },
   { id: 2, nombre: 'Set de lápices', descripcion: 'Un conjunto práctico para escribir y dibujar.', categoria: 'Papelería', precio: 8500 },

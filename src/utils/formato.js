@@ -1,7 +1,7 @@
-export function formatearPrecio(valor) {
+export function formatearPrecio(valor, moneda = 'COP') {
   return new Intl.NumberFormat('es-CO', {
     style: 'currency',
-    currency: 'COP',
-    maximumFractionDigits: 0,
+    currency: moneda,
+    maximumFractionDigits: moneda === 'COP' ? 0 : 2,
   }).format(valor)
 }
