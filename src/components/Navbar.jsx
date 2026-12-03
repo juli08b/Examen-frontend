@@ -1,9 +1,11 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 
+// utilizamos useLocation y useNavigate para manejar la navegación y resaltar el botón activo
+
 export default function Navbar({ cantidad }) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
-
+// se realizan comprobaciones para resaltar el botón activo según la ruta actual
   return (
     <nav className="navegacion" aria-label="Menú principal">
       <button type="button" aria-current={pathname === '/' ? 'page' : undefined} onClick={() => navigate('/')}>Inicio</button>
