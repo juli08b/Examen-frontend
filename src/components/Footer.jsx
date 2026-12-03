@@ -1,3 +1,5 @@
+// creamos un footer con un contenedor y dos secciones de footer, una para la información personal y otra para las apis utilizadas, en la sección de apis
+
 export default function Footer() {
   return (
     <footer className="footer">
