@@ -1,5 +1,6 @@
 import { formatearPrecio } from '../utils/formato.js'
 
+// Componente que muestra un resumen del carrito de compras, incluyendo la cantidad de artículos y el total.
 export default function ResumenCarrito({ cantidad, totales }) {
   return (
     <aside className="resumen">
